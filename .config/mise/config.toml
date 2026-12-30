@@ -1,12 +1,16 @@
+[settings]
+env_file = ".env"
+
 [tools]
 go = "latest"
 python = "latest"
-node = "lts"
 cmake = "latest"
 jq = "latest"
 ghq = "latest"
-delta = "latest"
 lsd = "latest"
 ruby = "latest"
 fzf = "latest"
 starship = "latest"
+awscli = "latest"
+gh = "latest"
+node = "lts"
