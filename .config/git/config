@@ -1,10 +1,5 @@
 [core]
 	autocrlf = false
-[credential]
-	helper = /mnt/c/Program\\ Files/Git/mingw64/bin/git-credential-manager.exe
-	# On macOS, replace the helper above in ~/.gitconfig:
-	#   helper =
-	#   helper = osxkeychain
 [pull]
 	rebase = false
 [fetch]
