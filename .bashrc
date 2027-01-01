@@ -82,3 +82,11 @@ export UV_INDEX_URL="https://pypi.flatt.tech/simple/"
 # aliases
 #
 alias ll='ls -lhF'
+
+# Ask before deleting or overwriting, except in the shells Claude Code runs,
+# where the prompt goes unanswered and the command silently does nothing.
+if [[ -z "${CLAUDECODE:-}" ]]; then
+    alias cp='cp -i'
+    alias mv='mv -i'
+    alias rm='rm -i'
+fi
