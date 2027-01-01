@@ -11,6 +11,23 @@ if [[ -f /etc/bashrc ]]; then
 fi
 
 #
+# bash-completion
+#
+if [[ -f /usr/share/bash-completion/bash_completion ]]; then
+    # shellcheck source=/dev/null
+    . /usr/share/bash-completion/bash_completion
+elif [[ -f /opt/homebrew/etc/bash_completion ]]; then
+    # shellcheck source=/dev/null
+    . /opt/homebrew/etc/bash_completion
+fi
+
+#
+# share history
+#
+PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
+shopt -u histappend
+
+#
 # PATH
 #
 export PATH="${HOME}/.local/bin:${PATH}"
@@ -60,3 +77,8 @@ export PATH="${PNPM_HOME}:${PATH}"
 #
 export PIP_INDEX_URL="https://pypi.flatt.tech/simple/"
 export UV_INDEX_URL="https://pypi.flatt.tech/simple/"
+
+#
+# aliases
+#
+alias ll='ls -lhF'
