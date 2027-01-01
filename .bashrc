@@ -98,21 +98,9 @@ export PIP_INDEX_URL="https://pypi.flatt.tech/simple/"
 export UV_INDEX_URL="https://pypi.flatt.tech/simple/"
 
 #
-# starship
-#
-if command -v starship &>/dev/null; then
-    eval "$(starship init bash)"
-fi
-
-#
 # aliases
 #
 alias cp='cp -i'
 alias mv='mv -i'
 alias rm='rm -i'
 alias ll='ls -lhF'
-
-if command -v lsd &>/dev/null; then
-    alias ls='lsd'
-    alias ll='lsd -lhF --date="+%Y-%m-%d %H:%M:%S" --git --header --group-dirs=first'
-fi
