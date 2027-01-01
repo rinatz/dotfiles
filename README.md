@@ -25,11 +25,19 @@ machine, delete it here and set its `[dotfiles]` entry to `{ mode = "absent" }`.
 ## Git settings
 
 Shared settings are in `.config/git/config`. Settings for one machine, such as
-your name and email, go to `~/.gitconfig`, which is not in this repository and
-takes precedence:
+your name, email and credential helper, go to `~/.gitconfig`, which is not in
+this repository and takes precedence:
 
     $ git config --global user.name "<name>"
     $ git config --global user.email "<email>"
+
+Set the credential helper for the OS:
+
+    # WSL
+    $ git config --global credential.helper '/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe'
+
+    # macOS
+    $ git config --global credential.helper osxkeychain
 
 ## License
 
