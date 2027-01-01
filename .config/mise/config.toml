@@ -1,3 +1,6 @@
+# Older versions replace existing dotfiles without keeping a backup.
+min_version = { hard = "2026.12.16" }
+
 [settings]
 env_file = ".env"
 
@@ -11,3 +14,18 @@ ruby = "latest"
 awscli = "latest"
 gh = "latest"
 node = "lts"
+
+# Linked from ~/.dotfiles, the checkout of this repository.
+[dotfiles]
+"~/.bash_profile" = { mode = "symlink" }
+"~/.bashrc" = { mode = "symlink" }
+"~/.config/git/config" = { mode = "symlink" }
+"~/.config/git/ignore" = { mode = "symlink" }
+"~/.config/mise/config.toml" = { mode = "symlink" }
+"~/.editorconfig" = { mode = "symlink" }
+"~/.gdbinit" = { mode = "symlink" }
+# Not shared: holds the name, email and other settings of each machine. It has to
+# exist, or `git config --global` writes to ~/.config/git/config instead.
+"~/.gitconfig" = { content = "", create_if_missing = true }
+"~/.inputrc" = { mode = "symlink" }
+"~/.vimrc" = { mode = "symlink" }
