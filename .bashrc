@@ -53,25 +53,6 @@ if [[ -f "${HOME}/.local/bin/mise" ]]; then
 fi
 
 #
-# fzf
-#
-if command -v fzf &>/dev/null; then
-    eval "$(fzf --bash)"
-
-    if [[ $- == *i* ]]; then
-        function __fzf_git_repo__() {
-            local dir
-            dir="$(ghq list | fzf)"
-
-            if [[ -n "${dir}" ]]; then
-                cd "$(ghq root)/${dir}" || return 1
-            fi
-        }
-        bind -x '"\C-g": __fzf_git_repo__'
-    fi
-fi
-
-#
 # rustup
 #
 if [[ -f "${HOME}/.cargo/env" ]]; then
@@ -98,21 +79,14 @@ export PIP_INDEX_URL="https://pypi.flatt.tech/simple/"
 export UV_INDEX_URL="https://pypi.flatt.tech/simple/"
 
 #
-# starship
-#
-if command -v starship &>/dev/null; then
-    eval "$(starship init bash)"
-fi
-
-#
 # aliases
 #
-alias cp='cp -i'
-alias mv='mv -i'
-alias rm='rm -i'
 alias ll='ls -lhF'
 
-if command -v lsd &>/dev/null; then
-    alias ls='lsd'
-    alias ll='lsd -lhF --date="+%Y-%m-%d %H:%M:%S" --git --header --group-dirs=first'
+# Ask before deleting or overwriting, except in the shells Claude Code runs,
+# where the prompt goes unanswered and the command silently does nothing.
+if [[ -z "${CLAUDECODE:-}" ]]; then
+    alias cp='cp -i'
+    alias mv='mv -i'
+    alias rm='rm -i'
 fi
