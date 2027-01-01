@@ -22,6 +22,15 @@ Edit the files in place: they are links, so `git -C ~/.dotfiles diff` shows the
 changes. To add a file, run `mise dot add <file>`. To remove one from every
 machine, delete it here and set its `[dotfiles]` entry to `{ mode = "absent" }`.
 
+## Git settings
+
+Shared settings are in `.config/git/config`. Settings for one machine, such as
+your name and email, go to `~/.gitconfig`, which is not in this repository and
+takes precedence:
+
+    $ git config --global user.name "<name>"
+    $ git config --global user.email "<email>"
+
 ## License
 
 This is free and unencumbered software released into the public domain.

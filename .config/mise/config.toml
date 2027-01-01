@@ -19,10 +19,13 @@ node = "lts"
 [dotfiles]
 "~/.bash_profile" = { mode = "symlink" }
 "~/.bashrc" = { mode = "symlink" }
+"~/.config/git/config" = { mode = "symlink" }
 "~/.config/git/ignore" = { mode = "symlink" }
 "~/.config/mise/config.toml" = { mode = "symlink" }
 "~/.editorconfig" = { mode = "symlink" }
 "~/.gdbinit" = { mode = "symlink" }
-"~/.gitconfig" = { mode = "symlink" }
+# Not shared: holds the name, email and other settings of each machine. It has to
+# exist, or `git config --global` writes to ~/.config/git/config instead.
+"~/.gitconfig" = { content = "", create_if_missing = true }
 "~/.inputrc" = { mode = "symlink" }
 "~/.vimrc" = { mode = "symlink" }
