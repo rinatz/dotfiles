@@ -2,3 +2,9 @@
 !.gitignore
 !.dockerignore
 !.devcontainer
+!.github
+!.claude
+!.mcp.json
+!.worktreeinclude
+**/.claude/settings.local.json
+**/.claude/worktrees/

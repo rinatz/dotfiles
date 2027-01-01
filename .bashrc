@@ -11,23 +11,6 @@ if [[ -f /etc/bashrc ]]; then
 fi
 
 #
-# bash-completion
-#
-if [[ -f /usr/share/bash-completion/bash_completion ]]; then
-    # shellcheck source=/dev/null
-    . /usr/share/bash-completion/bash_completion
-elif [[ -f /opt/homebrew/etc/bash_completion ]]; then
-    # shellcheck source=/dev/null
-    . /opt/homebrew/etc/bash_completion
-fi
-
-#
-# share history
-#
-PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
-shopt -u histappend
-
-#
 # PATH
 #
 export PATH="${HOME}/.local/bin:${PATH}"
@@ -50,25 +33,6 @@ fi
 if [[ -f "${HOME}/.local/bin/mise" ]]; then
     eval "$("${HOME}/.local/bin/mise" activate bash)"
     eval "$("${HOME}/.local/bin/mise" activate --shims)"
-fi
-
-#
-# fzf
-#
-if command -v fzf &>/dev/null; then
-    eval "$(fzf --bash)"
-
-    if [[ $- == *i* ]]; then
-        function __fzf_git_repo__() {
-            local dir
-            dir="$(ghq list | fzf)"
-
-            if [[ -n "${dir}" ]]; then
-                cd "$(ghq root)/${dir}" || return 1
-            fi
-        }
-        bind -x '"\C-g": __fzf_git_repo__'
-    fi
 fi
 
 #
@@ -96,11 +60,3 @@ export PATH="${PNPM_HOME}:${PATH}"
 #
 export PIP_INDEX_URL="https://pypi.flatt.tech/simple/"
 export UV_INDEX_URL="https://pypi.flatt.tech/simple/"
-
-#
-# aliases
-#
-alias cp='cp -i'
-alias mv='mv -i'
-alias rm='rm -i'
-alias ll='ls -lhF'
