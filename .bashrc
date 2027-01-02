@@ -43,7 +43,7 @@ fi
 PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
 shopt -u histappend
 
-# Prompt: user@host:directory (branch *) [exit code]$
+# Prompt: user@host:directory (branch *)[exit code] $
 # The script ships with Git: Ubuntu, Homebrew, Xcode Command Line Tools
 for git_prompt in \
   /usr/lib/git-core/git-sh-prompt \
@@ -67,10 +67,10 @@ if declare -F __git_ps1 > /dev/null; then
   PS1+='\[\e[38;2;245;194;231m\]$(__git_ps1 " (%s)")\[\e[0m\]'
 fi
 # __git_ps1 keeps $?, so this still shows the status of the last command.
-PS1+=' \[\e[38;2;248;184;135m\][\[\e[0m\]'
+PS1+='\[\e[38;2;248;184;135m\][\[\e[0m\]'
 PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
 PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
-PS1+='\[\e[38;2;205;214;244m\]\$ \[\e[0m\]'
+PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
 
 alias ll='ls -lhF'
 
