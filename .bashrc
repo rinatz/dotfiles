@@ -4,6 +4,7 @@
 # Environment variables
 #
 export BASH_SILENCE_DEPRECATION_WARNING=1 # macOS
+export CLICOLOR=1 # Color ls on macOS
 export GOPATH="${HOME}/go"
 
 # Takumi Guard
@@ -72,6 +73,9 @@ PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
 PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
 PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
 
+if [[ "${OSTYPE}" == linux* ]]; then
+  alias ls='ls --color=auto'
+fi
 alias ll='ls -lhF'
 
 # Ask before deleting or overwriting, except in the shells Claude Code runs,
