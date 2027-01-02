@@ -28,3 +28,6 @@ set backspace=indent,eol,start
 
 " Let the arrow keys move to the previous or next line
 set whichwrap=b,s,<,>,[,]
+
+" No beep
+set belloff=all
