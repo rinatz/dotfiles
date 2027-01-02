@@ -43,7 +43,7 @@ fi
 PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
 shopt -u histappend
 
-# Prompt: user@host:directory (branch *) [exit code of a failed command]$
+# Prompt: user@host:directory (branch *)[exit code] $
 # The script ships with Git: Ubuntu, Homebrew, Xcode Command Line Tools
 for git_prompt in \
   /usr/lib/git-core/git-sh-prompt \
@@ -57,23 +57,20 @@ for git_prompt in \
 done
 unset git_prompt
 
-__error_ps1() {
-  local code=$?
-  if ((code != 0)); then
-    echo " [${code}]"
-  fi
-}
-
 # Show * for unstaged changes and + for staged ones
 # shellcheck disable=SC2034
 GIT_PS1_SHOWDIRTYSTATE=1
-PS1='\[\e[1;32m\]\u@\h\[\e[0m\]:\[\e[1;34m\]\W\[\e[0m\]'
+PS1='\[\e[38;2;166;227;161m\]\u\[\e[0m\]@'
+PS1+='\[\e[38;2;137;180;250m\]\h\[\e[0m\]:'
+PS1+='\[\e[38;2;249;226;175m\]\W\[\e[0m\]'
 if declare -F __git_ps1 > /dev/null; then
-  PS1+='\[\e[33m\]$(__git_ps1 " (%s)")\[\e[0m\]'
+  PS1+='\[\e[38;2;245;194;231m\]$(__git_ps1 " (%s)")\[\e[0m\]'
 fi
-# __git_ps1 keeps $?, so __error_ps1 still sees the status of the last command.
-PS1+='\[\e[1;31m\]$(__error_ps1)\[\e[0m\]'
-PS1+='\$ '
+# __git_ps1 keeps $?, so this still shows the status of the last command.
+PS1+='\[\e[38;2;248;184;135m\][\[\e[0m\]'
+PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
+PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
+PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
 
 alias ll='ls -lhF'
 
