@@ -14,6 +14,7 @@ ruby = "latest"
 awscli = "latest"
 gh = "latest"
 node = "lts"
+pnpm = "latest"
 
 # Linked from ~/.dotfiles, the checkout of this repository.
 [dotfiles]
