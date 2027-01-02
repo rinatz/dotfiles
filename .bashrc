@@ -73,16 +73,14 @@ PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
 PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
 PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
 
+if [[ "${OSTYPE}" == linux* ]]; then
+  alias ls='ls --color=auto --group-directories-first'
+fi
 alias ll='ls -lhF'
 
-# Not in the shells Claude Code runs, where the trailing slashes end up in file
-# names, and the prompts to confirm go unanswered so the commands do nothing.
+# Ask before deleting or overwriting, except in the shells Claude Code runs,
+# where the prompt goes unanswered and the command silently does nothing.
 if [[ -z "${CLAUDECODE:-}" ]]; then
-  if [[ "${OSTYPE}" == linux* ]]; then
-    alias ls='ls -p --color=auto --group-directories-first'
-  else
-    alias ls='ls -p' # ls on macOS cannot list directories first
-  fi
   alias cp='cp -i'
   alias mv='mv -i'
   alias rm='rm -i'
