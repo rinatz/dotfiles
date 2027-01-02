@@ -1,1 +1,5 @@
 set completion-ignore-case on
+
+# Up and Down search the history for commands starting with the typed text
+"\e[A": history-search-backward
+"\e[B": history-search-forward
