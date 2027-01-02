@@ -1,15 +1,5 @@
 # shellcheck shell=bash
 
-if [[ -f /etc/profile ]]; then
-  # shellcheck source=/dev/null
-  . /etc/profile
-fi
-
-if [[ -f /etc/bashrc ]]; then
-  # shellcheck source=/dev/null
-  . /etc/bashrc
-fi
-
 #
 # Environment variables
 #
