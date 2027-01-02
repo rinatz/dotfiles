@@ -1,84 +1,23 @@
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" General
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Turn off vi compatible mode
-set nocompatible
-
-" Prevent short messages
-set shortmess+=I
-
-" Set to auto read when a file is changed from the outside
-set autoread
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" VIM user interface
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Set 7 lines to the cursor - when moving vertically using j/k
-set so=7
-
-" Turn on the wild menu
-set wildmenu
-
-"Always show current position
-set ruler
-
-" Configure backspace so it acts as it should act
-set backspace=eol,start,indent
-set whichwrap+=b,s,h,l,<,>,[,]
-
-set number      " Line number
-set cursorline  " Cursor line
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Colors and Fonts
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" LF or CR/LF
-set fileformats=unix,dos,mac
-
-" Encodings
-set encoding=utf-8
-set fileencodings=utf-8,euc-jp,sjis
-
-if has('win32')
-    set termencoding=cp932
-else
-    set termencoding=utf-8
-endif
-
-" Syntax highlight
-syntax on
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Files, backups and undo
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Turn backup off
+" No backup, swap or undo files
 set nobackup
-set nowb
 set noswapfile
+set noundofile
 
-" Show invisible characters
-set list
-set listchars=tab:>>,trail:.
+" Detect encodings and line endings
+set encoding=utf-8
+set fileencodings=ucs-bom,utf-8,cp932
+set fileformats=unix,dos
 
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Text, tab and indent related
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Use spaces instead of tabs
+" Use 4 spaces, except in files that need tabs
 set expandtab
-
-" 1 tab == 4 spaces
 set shiftwidth=4
 set tabstop=4
+autocmd FileType make,gitconfig setlocal noexpandtab
 
-set noautoindent    " Turn off auto indent
-set nosmartindent   " Turn off smart indent
-set nowrap          " Turn off wrap line
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Status line
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Always show the status line
+" Display
+syntax on
 set laststatus=2
+set statusline=%F%m%r%=%{&fenc!=''?&fenc:&enc}\ %{&ff}\ %l:%c
 
-" Format the status line
-set statusline=\ %F%m%r%h\ %w\ \ CWD:\ %r%{getcwd()}%h\ \ Line:\ %l\ \ Column:\ %c\ \ %{(&fenc!=''?&fenc:&enc)}\ \ %{&ff}
+" Let Backspace delete indents, line breaks and existing text
+set backspace=indent,eol,start
