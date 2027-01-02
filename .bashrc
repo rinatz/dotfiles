@@ -34,8 +34,9 @@ elif [[ -f /opt/homebrew/etc/profile.d/bash_completion.sh ]]; then
   . /opt/homebrew/etc/profile.d/bash_completion.sh
 fi
 
-# Share history between shells
-PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
+# Print a blank line before the prompt and share history between shells. In PS1,
+# the blank line would separate the prefix that virtualenv adds.
+PROMPT_COMMAND="echo; history -a; history -c; history -r; ${PROMPT_COMMAND}"
 shopt -u histappend
 
 # Prompt: user@host directory (branch *), and $ on its own line
