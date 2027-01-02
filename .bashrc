@@ -72,6 +72,20 @@ PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
 PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
 PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
 
+# Fuzzy finder: Ctrl+R for history, Ctrl+T for files, Alt+C for directories,
+# Ctrl+G for repositories
+if [[ $- == *i* ]] && command -v fzf > /dev/null; then
+  eval "$(fzf --bash)"
+
+  ghq_cd() {
+    local repo
+    repo="$(ghq list | fzf)" || return
+    cd "$(ghq root)/${repo}" || return
+  }
+  # Type the command instead of using bind -x, which leaves the prompt outdated
+  bind '"\C-g": "\C-e \C-ughq_cd\C-m"'
+fi
+
 # ls on macOS needs CLICOLOR for --color=auto
 alias ll='CLICOLOR=1 ls -lhF --color=auto'
 
