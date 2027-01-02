@@ -38,7 +38,7 @@ fi
 PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
 shopt -u histappend
 
-# Prompt: a blank line, user@host directory (branch *) (virtualenv), and $ on
+# Prompt: a blank line, (virtualenv) user@host directory (branch *), and $ on
 # its own line
 # The script ships with Git: Ubuntu, Homebrew, Xcode Command Line Tools
 for git_prompt in \
@@ -56,16 +56,16 @@ unset git_prompt
 # Show * for unstaged changes and + for staged ones
 # shellcheck disable=SC2034
 GIT_PS1_SHOWDIRTYSTATE=1
-PS1='\n\[\e[38;2;200;100;188m\]\u'
+# Replaces the prefix that activate adds to PS1, which lands on the blank line
+export VIRTUAL_ENV_DISABLE_PROMPT=1
+PS1='\n\[\e[38;2;134;187;216m\]${VIRTUAL_ENV:+(${VIRTUAL_ENV##*/}) }'
+PS1+='\[\e[38;2;200;100;188m\]\u'
 PS1+='\[\e[38;2;245;220;230m\]@'
 PS1+='\[\e[38;2;218;98;125m\]\h '
 PS1+='\[\e[38;2;252;161;125m\]\W'
 if declare -F __git_ps1 > /dev/null; then
   PS1+='\[\e[38;2;134;187;216m\]$(__git_ps1 " (%s)")'
 fi
-# Replaces the prefix that activate adds to PS1, which lands on the blank line
-export VIRTUAL_ENV_DISABLE_PROMPT=1
-PS1+='\[\e[38;2;134;187;216m\]${VIRTUAL_ENV:+ (${VIRTUAL_ENV##*/})}'
 # Red after a failed command; __git_ps1 keeps $?
 PS1+='\n\[\e[38;2;$( (($?)) && echo "255;85;85" || echo "245;220;230")m\]'
 PS1+='\$ \[\e[0m\]'
