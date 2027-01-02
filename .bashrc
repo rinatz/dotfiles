@@ -38,7 +38,7 @@ fi
 PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
 shopt -u histappend
 
-# Prompt: user@host:directory (branch *)[exit code] $
+# Prompt: a blank line, user@host directory (branch *), and $ on its own line
 # The script ships with Git: Ubuntu, Homebrew, Xcode Command Line Tools
 for git_prompt in \
   /usr/lib/git-core/git-sh-prompt \
@@ -55,17 +55,16 @@ unset git_prompt
 # Show * for unstaged changes and + for staged ones
 # shellcheck disable=SC2034
 GIT_PS1_SHOWDIRTYSTATE=1
-PS1='\[\e[38;2;166;227;161m\]\u\[\e[0m\]@'
-PS1+='\[\e[38;2;137;180;250m\]\h\[\e[0m\]:'
-PS1+='\[\e[38;2;249;226;175m\]\W\[\e[0m\]'
+PS1='\n\[\e[38;2;200;100;188m\]\u'
+PS1+='\[\e[38;2;245;220;230m\]@'
+PS1+='\[\e[38;2;218;98;125m\]\h '
+PS1+='\[\e[38;2;252;161;125m\]\W'
 if declare -F __git_ps1 > /dev/null; then
-  PS1+='\[\e[38;2;245;194;231m\]$(__git_ps1 " (%s)")\[\e[0m\]'
+  PS1+='\[\e[38;2;134;187;216m\]$(__git_ps1 " (%s)")'
 fi
-# __git_ps1 keeps $?, so this still shows the status of the last command.
-PS1+='\[\e[38;2;248;184;135m\][\[\e[0m\]'
-PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
-PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
-PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
+# Red after a failed command; __git_ps1 keeps $?
+PS1+='\n\[\e[38;2;$( (($?)) && echo "255;85;85" || echo "245;220;230")m\]'
+PS1+='\$ \[\e[0m\]'
 
 # Fuzzy finder: Ctrl+R for history, Ctrl+T for files, Alt+C for directories,
 # Ctrl+G for repositories
