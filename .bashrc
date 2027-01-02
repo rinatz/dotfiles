@@ -17,11 +17,6 @@ if [[ -f /opt/homebrew/bin/brew ]]; then
   eval "$(/opt/homebrew/bin/brew shellenv)"
 fi
 
-if [[ -f "${HOME}/.cargo/env" ]]; then
-  # shellcheck source=/dev/null
-  . "${HOME}/.cargo/env"
-fi
-
 export PATH="${HOME}/.local/bin:${GOPATH}/bin:${PATH}"
 
 if [[ -f "${HOME}/.local/bin/mise" ]]; then
