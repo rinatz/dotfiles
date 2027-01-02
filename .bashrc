@@ -43,6 +43,29 @@ fi
 PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
 shopt -u histappend
 
+# Prompt: user@host:directory (branch *)$
+# The script ships with Git: Ubuntu, Homebrew, Xcode Command Line Tools
+for git_prompt in \
+  /usr/lib/git-core/git-sh-prompt \
+  /opt/homebrew/etc/bash_completion.d/git-prompt.sh \
+  /Library/Developer/CommandLineTools/usr/share/git-core/git-prompt.sh; do
+  if [[ -f "${git_prompt}" ]]; then
+    # shellcheck source=/dev/null
+    . "${git_prompt}"
+    break
+  fi
+done
+unset git_prompt
+
+# Show * for unstaged changes and + for staged ones
+# shellcheck disable=SC2034
+GIT_PS1_SHOWDIRTYSTATE=1
+PS1='\[\e[1;32m\]\u@\h\[\e[0m\]:\[\e[1;34m\]\W\[\e[0m\]'
+if declare -F __git_ps1 > /dev/null; then
+  PS1+='\[\e[33m\]$(__git_ps1 " (%s)")\[\e[0m\]'
+fi
+PS1+='\$ '
+
 alias ll='ls -lhF'
 
 # Ask before deleting or overwriting, except in the shells Claude Code runs,
