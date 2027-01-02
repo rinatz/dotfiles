@@ -17,7 +17,11 @@ autocmd FileType make,gitconfig setlocal noexpandtab
 " Display
 syntax on
 set laststatus=2
-set statusline=%F%m%r%=%{&fenc!=''?&fenc:&enc}\ %{&ff}\ %l:%c
+set statusline=%F%m%r%=
+set statusline+=%{&ff=='dos'?'CRLF':'LF'}
+set statusline+=\ \ %{toupper(&fenc!=''?&fenc:&enc)}
+set statusline+=\ \ %{&et?'Spaces':'Tabs'}:%{&ts}
+set statusline+=\ \ %l:%c
 
 " Let Backspace delete indents, line breaks and existing text
 set backspace=indent,eol,start
