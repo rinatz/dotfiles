@@ -16,7 +16,6 @@ autocmd FileType make,gitconfig setlocal noexpandtab
 
 " Display
 syntax on
-set number
 set laststatus=2
 set statusline=%F%m%r%=%{&fenc!=''?&fenc:&enc}\ %{&ff}\ %l:%c
 
