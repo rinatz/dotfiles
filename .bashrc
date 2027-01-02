@@ -72,7 +72,8 @@ PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
 PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
 PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
 
-alias ll='ls -lhF'
+# ls on macOS needs CLICOLOR for --color=auto
+alias ll='CLICOLOR=1 ls -lhF --color=auto'
 
 # Ask before deleting or overwriting, except in the shells Claude Code runs,
 # where the prompt goes unanswered and the command silently does nothing.
