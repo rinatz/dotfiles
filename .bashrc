@@ -4,7 +4,6 @@
 # Environment variables
 #
 export BASH_SILENCE_DEPRECATION_WARNING=1 # macOS
-export CLICOLOR=1 # macOS: needed for ls --color=auto
 export GOPATH="${HOME}/go"
 
 # Takumi Guard
@@ -73,8 +72,8 @@ PS1+='\[\e[38;2;243;139;168m\]$?\[\e[0m\]'
 PS1+='\[\e[38;2;248;184;135m\]]\[\e[0m\]'
 PS1+='\[\e[38;2;205;214;244m\] \$ \[\e[0m\]'
 
-alias ls='ls --color=auto'
-alias ll='ls -lhF'
+# ls on macOS needs CLICOLOR for --color=auto
+alias ll='CLICOLOR=1 ls -lhF --color=auto'
 
 # Ask before deleting or overwriting, except in the shells Claude Code runs,
 # where the prompt goes unanswered and the command silently does nothing.
