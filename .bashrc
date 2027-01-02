@@ -57,14 +57,14 @@ unset git_prompt
 # shellcheck disable=SC2034
 GIT_PS1_SHOWDIRTYSTATE=1
 PS1='\[\e[38;2;200;100;188m\]\u'
-PS1+='\[\e[38;2;245;220;230m\]@'
+PS1+='\[\e[0m\]@'
 PS1+='\[\e[38;2;218;98;125m\]\h '
 PS1+='\[\e[38;2;252;161;125m\]\W'
 if declare -F __git_ps1 > /dev/null; then
   PS1+='\[\e[38;2;134;187;216m\]$(__git_ps1 " (%s)")'
 fi
 # Red after a failed command; __git_ps1 keeps $?
-PS1+='\n\[\e[38;2;$( (($?)) && echo "255;85;85" || echo "245;220;230")m\]'
+PS1+='\n\[\e[$( (($?)) && echo "38;2;255;85;85" || echo 0)m\]'
 PS1+='\$ \[\e[0m\]'
 
 # Fuzzy finder: Ctrl+R for history, Ctrl+T for files, Alt+C for directories,
