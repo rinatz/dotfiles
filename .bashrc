@@ -38,7 +38,7 @@ fi
 PROMPT_COMMAND="history -a; history -c; history -r; ${PROMPT_COMMAND}"
 shopt -u histappend
 
-# Prompt: a blank line, user@host directory (branch *), and $ on its own line
+# Prompt: user@host directory (branch *), and $ on its own line
 # The script ships with Git: Ubuntu, Homebrew, Xcode Command Line Tools
 for git_prompt in \
   /usr/lib/git-core/git-sh-prompt \
@@ -55,7 +55,7 @@ unset git_prompt
 # Show * for unstaged changes and + for staged ones
 # shellcheck disable=SC2034
 GIT_PS1_SHOWDIRTYSTATE=1
-PS1='\n\[\e[38;2;200;100;188m\]\u'
+PS1='\[\e[38;2;200;100;188m\]\u'
 PS1+='\[\e[38;2;245;220;230m\]@'
 PS1+='\[\e[38;2;218;98;125m\]\h '
 PS1+='\[\e[38;2;252;161;125m\]\W'
